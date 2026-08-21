@@ -32,7 +32,7 @@ export type RootPlant = typeof(setmetatable({} :: {
     PlantsClass
 ))
 
-function PlantsClass.new(StatsTable: {[string]: string | number}): RootPlant  
+function PlantsClass.new(StatsTable: {[string]: string | number}): RootPlant | nil 
     
     if not StatsTable or typeof(StatsTable) ~= "table" then
         warn(`Stats table doesnt exist or is not a table, check the statstable argument, typeof: {StatsTable}`)

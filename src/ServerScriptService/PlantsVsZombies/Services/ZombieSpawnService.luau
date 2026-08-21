@@ -70,7 +70,7 @@ function ZombieSpawnService.SpawnRandomZombie()
             if not IsCooldownOn(GameString, SpawnZombieAction) then 
                CreateZombieObject(ChosenZombieName) 
                SpawnObject(ChosenZombieName, RandomZombieSpawnPart, ZombieTagString)
-co               StartCooldown(GameString, SpawnZombieAction, ZOMBIESPAWNTIME) 
+               StartCooldown(GameString, SpawnZombieAction, ZOMBIESPAWNTIME) 
             end
 
             task.wait() --[[Why is  a task.wait() here if we have remaining cooldown above? 
