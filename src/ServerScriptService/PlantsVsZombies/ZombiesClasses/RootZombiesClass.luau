@@ -29,6 +29,7 @@ export type RootZombie = typeof(setmetatable({} :: {
     ["Name"]: string, 
     ["AttackClosePlant"]: string, 
     ["ModelInstance"]: Model,
+    ["Team"]: string, 
     },  
     RootZombiesClass
 ))

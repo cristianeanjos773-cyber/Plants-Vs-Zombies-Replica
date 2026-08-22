@@ -108,12 +108,14 @@ function CombatService.SetUpMelee(OOPObject: Plant & Zombie, AttackStatus: Attac
                 continue 
             end 
 
-            local OOPObjectHit = GetObject(ObjectHitModel) 
+            --if ObjectHitModel:HasTag("") == 
+                
+            local OOPObjectHit = GetObject(ObjectHitModel) :: Plant & Zombie
 
             if not OOPObjectHit then
                continue
-            end     
-        
+            end
+            
             if HitModels[ObjectHitModel] then
                 continue
              end 
@@ -123,6 +125,10 @@ function CombatService.SetUpMelee(OOPObject: Plant & Zombie, AttackStatus: Attac
             end
 
             if ObjectHitModel == ObjectModel then 
+                continue 
+            end
+            
+            if OOPObject["Team"] == OOPObjectHit["Team"] then 
                 continue 
             end 
 
@@ -194,7 +200,15 @@ function CombatService.SetUpRayCast(OOPObject: Plant & Zombie, AttackStatus: Att
             if RayCastResult then
                 
                 HeartbeatConn:Disconnect()
-                local TargetModel = RayCastResult.Instance:FindFirstAncestorOfClass("Model")
+                local TargetModel = RayCastResult.Instance:FindFirstAncestorOfClass("Model") :: Model?
+
+                if not TargetModel then
+                    return
+                end 
+
+                if TargetModel:IsA("Model") then 
+                    return 
+                end 
                 
                 --warn("RaycastResult found:", RayCastResult.Instance)
                

@@ -27,7 +27,8 @@ export type RootPlant = typeof(setmetatable({} :: {
     ["IsAlive"]: () -> (boolean),
     ["TakeDamage"]: (Damage: number) -> (),
     ["HealPlant"]: (HealAmount: number) -> (),  
-    ["PlantDie"]: () -> ()
+    ["PlantDie"]: () -> (),
+    ["Team"]: string, 
     },  
     PlantsClass
 ))
